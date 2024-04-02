@@ -166,3 +166,19 @@ erik@debian4:~/kuksa.val$ docker run --rm -it --net=host -v /home/erik/kuksa.val
 
 
 # KUKSA VISS Interface
+
+Run
+
+```
+cargo run --bin databroker --features viss -- --enable-viss --metadata data/vss-core/vss_release_4.0.json --insecure
+```
+
+Then use two instances of kuksa-client (as VISS interface ONLY supports setting of target value and reading of actual value)
+
+Step |  VISS client | gRPC client
+-----|--------------|------------
+Start client | `kuksa-client ws://127.0.0.1:8090` | `kuksa-client`
+Set Speed || `Test Client> setValue Vehicle.Speed 332`
+Read Speed |`Test Client> getValue Vehicle.Speed` |
+Set target tripmeter |`Test Client> setTargetValue Vehicle.TripMeterReading 32` |
+Read target tripmeter  || `Test Client> getTargetValue Vehicle.TripMeterReading`
