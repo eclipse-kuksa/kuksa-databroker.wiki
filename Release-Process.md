@@ -15,9 +15,6 @@ See also content of previous releases
 - [X] Update RUST versions
 - [X] Perform testing
 - [X] Create local release tag
-- [X] Update Python requirement files
-- [X] Update if needed kuksa-python-sdk and kuksa.val.feeders
-- [X] Feeder test passed (Not Alpha components/features)
 - [X] Create github tag
 - [X] Docker containers have been triggered and generated and tested for both this repo 
 - [X] Create github pre-release of kuksa.val
@@ -49,7 +46,7 @@ Or stricter:
 
 To check all but ignore third party (submodule) code do from root repo folder:
 
-`find . -name \*.md -not -path "./kuksa-val-server/3rd-party-libs*" -print0  | xargs -0 -n1 markdown-link-check -q -a 403,200,404`
+`find . -name \*.md  -print0  | xargs -0 -n1 markdown-link-check -q -a 403,200,404`
 
 # Update Rust versions
 
@@ -68,8 +65,12 @@ cargo update
 
 Alternatively we could update only databroker, see https://doc.rust-lang.org/cargo/guide/cargo-toml-vs-cargo-lock.html, but likely good to update everything
 
-```console
+
 Verify that databroker-cli reports right version
+quit
+
+```console
+cargo run --bin databroker-cli
 
 
   ⠀⠀⠀⢀⣤⣶⣾⣿⢸⣿⣿⣷⣶⣤⡀
@@ -83,11 +84,6 @@ Verify that databroker-cli reports right version
   ⠀⠀⠀⠈⠛⠇⢿⣿⣿⣿⣿⡿⠿⠛⠁     v0.4.0                        
 ```
 
-# Update Python requirement files
-
-* Adapt all `requirements.in`, `requirements.txt` (search for `requirements*` files) so they use the official kuksa-client version, for example `kuksa-client ~= 0.4.0` to assure that only `0.4` version can be used. Alternativetely we can keep `> 0.3` if we like to allow also even newer kuksa-clients, like `0.5`, but then we should anyway regenerate `requirements.txt` (with `pip-compile -U requirements.in` instead of `pip-compile --pre requirements.in`) to include an official version.
-* Review all *.in/*.txt-files; check if there is a need to do any update in dependencies. In the future check for known vulnerabilities. Regnerating with `-U` typically makes sense
-
 # Docker containers
 
 Trigger builds manually
@@ -98,8 +94,6 @@ In total 3 builds, below plus kuksa-val:
 
 ![image](https://github.com/eclipse/kuksa.val/assets/30996601/0e7f1e03-e2bb-4682-ab3b-e45cdb5106f0)
 
-
-Do the same for [feeder](https://github.com/eclipse/kuksa.val.feeders/wiki/Release-Process#create-docker-releases)
 
 
 
