@@ -101,30 +101,31 @@ In total 3 builds, below plus kuksa-val:
 # Create KUKSA.val Github release
 
 * Tag the repo and upload tag
-* Hopefully this will trigger builds of at least databroker and databroker-cli and publish new docker containers
+* Trigger builds of  databroker and databroker-cli for the new tag to build and publish new docker containers
 * Fetch `*.zip` binaries for databroker and databroker-cli
 
-Take latest arm64/amd64 images from latest build on `master` (or the right tag)
+Take latest arm64/amd64/riscv64 images from latest build on `main` (or the right tag)
+
+https://github.com/eclipse-kuksa/kuksa-databroker/actions/workflows/kuksa_databroker_build.yml
 
 https://github.com/eclipse/kuksa.val/actions/workflows/kuksa_databroker_build.yml
 
 https://github.com/eclipse/kuksa.val/actions/workflows/kuksa_databroker-cli_build.yml
 
-I.e. in total 4 *.zip files shall be downloaded and added to the release
+Also Dash data and Third party licenses
+
+I.e. in total 8 files shall be downloaded and added to the release, like this
+
+![image](https://github.com/eclipse-kuksa/kuksa-databroker/assets/30996601/d52ff3b3-cb3b-4797-83bc-0f44c5f101c6)
+
 
 * Create a pre-release based on tag.
-* For now, as long as repo has not been split, the release name shall be `KUKSA.val X.Y.Z Release`
+* For now, the release name shall be `KUKSA Databroker X.Y.Z`
 * Manually select previous release and generate release notes
 * Copy instructions based on previous release (part above `## What's Changed`), i.e. information on how to fetch from docker
 * Also say something about the included *.zip files
 * Select "Set as a pre-release "
 
-# Update if needed kuksa-python-sdk and kuksa.val.feeders
-
-In theory this repo can be released independently from downstream repos like kuksa-python-sdk and kuksa.val.feeders. But if backward incompatible changes are introduced in KUKSA databroker or KUKSA server it is recommended to do one of:
-
-* Create an issue in the downstream project/repo that is not compatible with the new version, to make sure that they are aware
-* Implement required changes in the downstream project/repo
 
 
 
