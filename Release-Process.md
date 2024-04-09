@@ -51,10 +51,13 @@ To check all but ignore third party (submodule) code do from root repo folder:
 # Update Rust versions
 
 Find every `Cargo.toml`, replace version. Do not (by default) update edition, it concerns Rust edition, not package release date.
+
+Can be done by running `prepare_release.sh`
+
 Do a cargo update, make sure that version is as expected
 
 ```console
-erik@debian3:~/kuksa.val$ !2247
+erik@debian3:~/kuksa-databroker$ !2247
 cargo update
     Updating crates.io index
     Updating databroker v0.3.1 (/home/erik/kuksa.val/kuksa_databroker/databroker) -> v0.4.0
@@ -62,6 +65,8 @@ cargo update
     Updating databroker-examples v0.3.1 (/home/erik/kuksa.val/kuksa_databroker/databroker-examples) -> v0.4.0
     Updating databroker-proto v0.3.1 (/home/erik/kuksa.val/kuksa_databroker/databroker-proto) -> v0.4.0
 ```
+
+**Also update `lib/Cargo.lock`**
 
 Alternatively we could update only databroker, see https://doc.rust-lang.org/cargo/guide/cargo-toml-vs-cargo-lock.html, but likely good to update everything
 
@@ -98,7 +103,7 @@ In total 3 builds, below plus kuksa-val:
 
 
 
-# Create KUKSA.val Github release
+# Create KUKSA Github release
 
 * Tag the repo and upload tag
 * Trigger builds of  databroker and databroker-cli for the new tag to build and publish new docker containers
