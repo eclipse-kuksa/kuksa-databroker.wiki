@@ -89,6 +89,11 @@ cargo run --bin databroker-cli
   ⠀⠀⠀⠈⠛⠇⢿⣿⣿⣿⣿⡿⠿⠛⠁     v0.4.0                        
 ```
 
+# Automated Release Workflow
+
+![image](https://github.com/eclipse-kuksa/kuksa-databroker/assets/30996601/f8039350-e748-47ac-a9f0-d332a634bb51)
+
+
 # Docker containers
 
 Trigger builds manually
