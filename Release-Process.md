@@ -96,44 +96,18 @@ cargo run --bin databroker-cli
 
 # Docker containers
 
-Trigger builds manually
-
-![image](https://github.com/eclipse/kuksa.val/assets/30996601/9da01e3d-865b-4c4c-b2b2-0b6f822fc1a1)
-
-In total 3 builds, below plus kuksa-val:
-
-![image](https://github.com/eclipse/kuksa.val/assets/30996601/0e7f1e03-e2bb-4682-ab3b-e45cdb5106f0)
-
-
-
-
+Trigger databroker and datarbokerc-li builds manually (only needed if NOT triggering automated flow above)
 
 # Create KUKSA Github release
 
+
 * Tag the repo and upload tag
-* Trigger builds of  databroker and databroker-cli for the new tag to build and publish new docker containers
-* Fetch `*.zip` binaries for databroker and databroker-cli
-
-Take latest arm64/amd64/riscv64 images from latest build on `main` (or the right tag)
-
-https://github.com/eclipse-kuksa/kuksa-databroker/actions/workflows/kuksa_databroker_build.yml
-
-https://github.com/eclipse/kuksa.val/actions/workflows/kuksa_databroker_build.yml
-
-https://github.com/eclipse/kuksa.val/actions/workflows/kuksa_databroker-cli_build.yml
-
-Also Dash data and Third party licenses
-
-I.e. in total 8 files shall be downloaded and added to the release, like this
-
-![image](https://github.com/eclipse-kuksa/kuksa-databroker/assets/30996601/d52ff3b3-cb3b-4797-83bc-0f44c5f101c6)
-
-
-* Create a pre-release based on tag.
+* Trigger build of https://github.com/eclipse-kuksa/kuksa-databroker/actions/workflows/create_draft_release.yml
+* Then the new release will show up at https://github.com/eclipse-kuksa/kuksa-databroker/releases
 * For now, the release name shall be `KUKSA Databroker X.Y.Z`
 * Manually select previous release and generate release notes
 * Copy instructions based on previous release (part above `## What's Changed`), i.e. information on how to fetch from docker
-* Also say something about the included *.zip files
+* Also say something about the included  files
 * Select "Set as a pre-release "
 
 
