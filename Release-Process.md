@@ -10,14 +10,14 @@ See also content of previous releases
 
 # Checklist
 
-- [X] Make sure we are feature complete
-- [X] Check links
-- [X] Update RUST versions
-- [X] Perform testing
-- [X] Create local release tag
-- [X] Create github tag
-- [X] Docker containers have been triggered and generated and tested for both this repo 
-- [X] Create github pre-release of kuksa.val
+- [ ] Make sure we are feature complete
+- [ ] Check links
+- [ ] Update RUST versions
+- [ ] Perform testing
+- [ ] Create local release tag
+- [ ] Create github tag
+- [ ] Docker containers have been triggered and generated and tested for this repo 
+- [ ] Create github pre-release of kuksa-databroker
 - [ ] Merge release-branches (if used) back to master/main
 - [ ] Project lead informed
 - [ ] Official release approval received
@@ -96,9 +96,9 @@ cargo run --bin databroker-cli
 
 # Docker containers
 
-Trigger databroker and datarbokerc-li builds manually (only needed if NOT triggering automated flow above)
+Trigger databroker and datarboker-cli builds manually (only needed if NOT triggering automated flow above)
 
-# Create KUKSA Github release
+# Create Databroker Github release
 
 
 * Tag the repo and upload tag
@@ -120,12 +120,9 @@ Trigger databroker and datarbokerc-li builds manually (only needed if NOT trigge
 - [ ] Update RUST versions
 - [ ] Perform testing
 - [ ] Create local release tag
-- [ ] Update Python requirement files
-- [ ] Update if needed kuksa-python-sdk and kuksa.val.feeders
-- [ ] Feeder test passed (Not Alpha components/features)
 - [ ] Create github tag
-- [ ] Docker containers have been triggered and generated and tested for both this repo 
-- [ ] Create github pre-release of kuksa.val
+- [ ] Docker containers have been triggered and generated and tested for this repo 
+- [ ] Create github pre-release of kuksa-databroker
 - [ ] Merge release-branches (if used) back to master/main
 - [ ] Project lead informed
 - [ ] Official release approval received
