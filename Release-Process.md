@@ -40,13 +40,15 @@ The commands below can be used to verify that links in markdown files works as e
 
 `find . -name \*.md -print0 | xargs -0 -n1 markdown-link-check`
 
-Or stricter:
+`markdown-link-check`may give some false positives, they can be suppressed by accepting certain error codes (in addition to 200). A possible example is below:
 
 `markdown-link-check -q -a 403,200,404 *.md`
 
-To check all but ignore third party (submodule) code do from root repo folder:
+To check all but ignore some error codes do from root repo folder:
 
 `find . -name \*.md  -print0  | xargs -0 -n1 markdown-link-check -q -a 403,200,404`
+
+*As of today [CI](https://github.com/eclipse-kuksa/kuksa-actions/tree/main/check-markdown) ignores 200, 403 and 404, due to limitations in [markdown-link-check](https://github.com/tcort/markdown-link-check). It is anyway to recommended to run manually before release including 404 and anlyze what needs to be changed.*
 
 # Update Rust versions
 
