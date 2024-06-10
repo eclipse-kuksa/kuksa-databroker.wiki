@@ -33,11 +33,11 @@ Test Client> getValue Vehicle.Speed
 ```
 erik@debian3:~/kuksa.val/kuksa_databroker$ cargo run --bin databroker-cli
 ...
-sdv.databroker.v1 > feed Vehicle.Speed 44
-[feed]  OK  
-sdv.databroker.v1 > get Vehicle.Speed
+kuksa.val.v1 > publish Vehicle.Speed 44
+[publish]  OK  
+kuksa.val.v1 > get Vehicle.Speed
 [get]  OK  
-Vehicle.Speed: 44.00
+Vehicle.Speed: 44.00 km/h
 ```
 
 ## Feeder smoke tests
