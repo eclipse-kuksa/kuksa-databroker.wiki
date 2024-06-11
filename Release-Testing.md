@@ -128,18 +128,19 @@ Test Client> getValue Vehicle.Speed
 ## Databroker-cli
 
 ```
-erik@debian3:~/kuksa.val/kuksa_databroker$ cargo run --bin databroker-cli -- --token-file jwt/provide-all.token --ca-cert certificates/CA.pem
+erik@debian3:~/kuksa.val/kuksa_databroker$ cargo run --bin databroker-cli -- --token-file jwt/provide-all.token --ca-cert certificates/CA.pem --server https://127.0.0.1:55555
     Finished dev [unoptimized + debuginfo] target(s) in 0.20s
      Running `/home/erik/kuksa.val/target/debug/databroker-cli --token-file ../jwt/provide-all.token --ca-cert ../kuksa_certificates/CA.pem`
 
 ...
 
-sdv.databroker.v1 > feed Vehicle.Speed 5
-[feed]  OK  
-sdv.databroker.v1 > get Vehicle.Speed
+kuksa.val.v1 > publish Vehicle.Speed 44
+[publish]  OK  
+kuksa.val.v1 > get Vehicle.Speed
 [get]  OK  
-Vehicle.Speed: 5.00
-sdv.databroker.v1 > 
+Vehicle.Speed: 44.00 km/h
+kuksa.val.v1 > 
+
 
 ```
 
@@ -148,11 +149,11 @@ sdv.databroker.v1 >
 
 Verify first that `Databroker:main` is recently built and there is no pending/queued builds.
 
-
+*Note: You need to adapt examples to your own environment. Examples based on that kuksa-common is cloned!*
 
 ```
 erik@debian3:~/kuksa.val/kuksa_databroker$ docker pull ghcr.io/eclipse-kuksa/kuksa-databroker:main
-erik@debian3:~/kuksa.val/kuksa_databroker$ docker run --rm -it  -p 55555:55555/tcp -v /home/erik/kuksa.val/kuksa_certificates:/certs   ghcr.io/eclipse-kuksa/kuksa-databroker:main --tls-cert /certs/Server.pem --tls-private-key /certs/Server.key --jwt-public-key /certs/jwt/jwt.key.pub
+erik@debian3:~/kuksa.val/kuksa_databroker$ docker run --rm -it  -p 55555:55555/tcp -v /home/erik/kuksa-common/tls:/tls -v /home/erik/kuksa-common/jwt:/jwt   ghcr.io/eclipse-kuksa/kuksa-databroker:main --tls-cert /tls/Server.pem --tls-private-key /tls/Server.key --jwt-public-key /jwt/jwt.key.pub
 ```
 
 *Then repeat test for local build*
@@ -161,7 +162,7 @@ erik@debian3:~/kuksa.val/kuksa_databroker$ docker run --rm -it  -p 55555:55555/t
 ## databroker-cli docker
 
 ```
-erik@debian4:~/kuksa.val$ docker run --rm -it --net=host -v /home/erik/kuksa.val/kuksa_certificates:/certs -v /home/erik/kuksa.val/jwt:/jwt ghcr.io/eclipse-kuksa/kuksa-databroker-cli:main --token-file /jwt/provide-all.token --ca-cert /certs/CA.pem
+erik@debian4:~/kuksa.val$ docker run --rm -it --net=host -v /home/erik/kuksa-common/tls:/tls -v /home/erik/kuksa-common/jwt:/jwt ghcr.io/eclipse-kuksa/kuksa-databroker-cli:main --token-file /jwt/provide-all.token --ca-cert /tls/CA.pem --server https://127.0.0.1:55555
 ```
 
 
