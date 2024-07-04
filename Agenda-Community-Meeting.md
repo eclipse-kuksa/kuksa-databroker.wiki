@@ -17,6 +17,7 @@
 ## Presentation part
 
 ## Report part
+AGL streamdupdate in kuksa-python-sdk would be benefitial for their test
 
 ## Discussion part
 
