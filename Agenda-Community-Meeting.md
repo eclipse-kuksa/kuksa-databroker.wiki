@@ -53,12 +53,12 @@ Participants: 14
 ## Report part
 
 ## Discussion part
-
+Scott Murray: VSS-tools overlays do not support only giving a dbc2val or val2dbc data type must be included -> Erik Jaegrvall mentioned upstream VSS-tools have the capability to only give dbc2val and val2dbc -> upgrading fixes this issue
 
 # Summary
 ## Links
 
 
-Participants: 
+Participants: 7
 
 </details>
