@@ -36,3 +36,29 @@ How does VISS fall into API V2. How would we(kuksa) support it in the future?
 Participants: 14
 
 </details>
+
+<details>
+
+<summary>2024-08-01</summary>
+
+# Agenda
+* Presentation: 
+* Report:
+* Discussion: 
+
+
+# Outcome
+## Presentation part
+
+## Report part
+
+## Discussion part
+
+
+# Summary
+## Links
+
+
+Participants: 
+
+</details>
