@@ -1,6 +1,33 @@
 # Link
 [KUKSA developer meeting](https://eclipse.zoom.us/j/87644929505?pwd=cTRpYklVaS9xYjlhMXRtbS9IN0FCQT09)
 
+
+<details>
+
+<summary>2024-08-01</summary>
+
+# Agenda
+* Presentation: 
+* Report:
+* Discussion: 
+
+
+# Outcome
+## Presentation part
+
+## Report part
+
+## Discussion part
+Scott Murray: VSS-tools overlays do not support only giving a dbc2val or val2dbc data type must be included -> Erik Jaegrvall mentioned upstream VSS-tools have the capability to only give dbc2val and val2dbc -> upgrading fixes this issue
+
+# Summary
+## Links
+
+
+Participants: 7
+
+</details>
+
 <details>
 
 <summary>2024-07-04</summary>
@@ -34,31 +61,5 @@ How does VISS fall into API V2. How would we(kuksa) support it in the future?
 
 
 Participants: 14
-
-</details>
-
-<details>
-
-<summary>2024-08-01</summary>
-
-# Agenda
-* Presentation: 
-* Report:
-* Discussion: 
-
-
-# Outcome
-## Presentation part
-
-## Report part
-
-## Discussion part
-Scott Murray: VSS-tools overlays do not support only giving a dbc2val or val2dbc data type must be included -> Erik Jaegrvall mentioned upstream VSS-tools have the capability to only give dbc2val and val2dbc -> upgrading fixes this issue
-
-# Summary
-## Links
-
-
-Participants: 7
 
 </details>
