@@ -3,6 +3,30 @@
 
 
 <details>
+<summary>2024-08-01</summary>
+
+# Agenda
+* Presentation: 
+* Report: API v2 update (Rafael-Ruiz Lucena)
+* Discussion: Standardizing databroker API to COVESA (Sebastian Schildt)
+
+
+# Outcome
+## Presentation part
+
+## Report part
+
+## Discussion part
+
+# Summary
+## Links
+
+
+Participants: 7
+
+</details>
+
+<details>
 
 <summary>2024-08-01</summary>
 
