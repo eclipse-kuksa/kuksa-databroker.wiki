@@ -3,7 +3,7 @@
 
 
 <details>
-<summary>2024-08-01</summary>
+<summary>2024-08-15</summary>
 
 # Agenda
 * Presentation: 
