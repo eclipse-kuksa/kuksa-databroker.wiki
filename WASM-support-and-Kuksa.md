@@ -19,6 +19,9 @@ Essentially, we need to install the respective toolchain with:
 rustup target add wasm32-wasip1
 ```
 
+
+## Failing Build due to "socket2"
+
 So far, the compilation of the Databroker fails when building `socket2` because this crate cannot find the module `sys`.
 In [this issue](https://github.com/rust-lang/socket2/issues/268), it seems like there is no support for WASM in socket2 yet. The socket2 dependency gets introduced through tonic and axum, as you can see in the following dependency tree:
 
