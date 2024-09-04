@@ -54,7 +54,7 @@ To check all but ignore some error codes do from root repo folder:
 
 Find every `Cargo.toml`, replace version. Do not (by default) update edition, it concerns Rust edition, not package release date.
 
-Can be done by running `prepare_release.sh`
+Can be done by running `scripts/prepare_release.sh <version>`
 
 Do a cargo update, make sure that version is as expected
 
@@ -90,6 +90,16 @@ cargo run --bin databroker-cli
   ⠀⠀⠻⣿⣷⡄⣿⣿⠀⠀⠀⢀⣠⣾⣿⠟    databroker-cli                
   ⠀⠀⠀⠈⠛⠇⢿⣿⣿⣿⣿⡿⠿⠛⠁     v0.4.0                        
 ```
+
+
+## Proposed Versioning Scheme
+
+Use `X.Y.Z` only for the commit that matches the release.
+For other use-cases use a pre-release identifier.
+
+* For development branches set version to `X.Y.Z-pre.0`, for example `0.4.7-dev.0` where the number is a possible number for the next release on that branch. In general it does not matter that much if you after release of `0.4.6` sets it to `0.4.7-dev.0` or `0.5.0-dev.0`, the important part is to highlight that this is a development version. You should never create a tag or release with a "dev" version
+* If you need to tag and/or release something for testing purposes, use `alpha` or `rc` as prerelease-tag
+
 
 # Automated Release Workflow
 
