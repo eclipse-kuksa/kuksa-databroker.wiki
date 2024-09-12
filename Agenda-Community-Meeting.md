@@ -3,6 +3,40 @@
 
 
 <details>
+
+<summary>2024-09-12</summary>
+
+# Agenda
+* Presentation: 
+* Report:
+  * New blueprint coming up eventually (uprotocol + KUKSA) - Sven Erik Jeroschewski
+* Discussion: 
+  * https://github.com/eclipse-kuksa/kuksa-databroker/issues/60
+  * https://github.com/eclipse-kuksa/kuksa-databroker/issues/63
+
+
+# Outcome
+## Presentation part
+
+## Report part
+
+## Discussion part
+https://github.com/eclipse-kuksa/kuksa-databroker/issues/60 : 
+* it's in the bigger backlog of the core development team
+* jjj-vtm will have a look to push a fix if he has time as well.
+https://github.com/eclipse-kuksa/kuksa-databroker/issues/63 : 
+* basically lets see what happens and the people from AGL are doing
+
+# Summary
+## Links
+
+
+Participants: 10
+
+</details>
+
+
+<details>
 <summary>2024-08-15</summary>
 
 # Agenda
