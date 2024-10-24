@@ -8,6 +8,7 @@
 # Agenda
 * Presentation: 
 * Report:
+  * API v2 and preparations of release 0.5.0
 * Discussion: 
 
 
@@ -15,6 +16,7 @@
 ## Presentation part
 
 ## Report part
+Scott Murray: Is databroker still buildable with Rust 1.78? -> TODO: check this
 
 ## Discussion part
 
