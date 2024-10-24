@@ -3,7 +3,7 @@
 
 <details>
 
-<summary>2024-09-12</summary>
+<summary>2024-10-24</summary>
 
 # Agenda
 * Presentation: 
