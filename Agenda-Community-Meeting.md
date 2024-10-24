@@ -1,6 +1,31 @@
 # Link
 [KUKSA developer meeting](https://eclipse.zoom.us/j/87644929505?pwd=cTRpYklVaS9xYjlhMXRtbS9IN0FCQT09)
 
+<details>
+
+<summary>2024-09-12</summary>
+
+# Agenda
+* Presentation: 
+* Report:
+* Discussion: 
+
+
+# Outcome
+## Presentation part
+
+## Report part
+
+## Discussion part
+
+
+# Summary
+## Links
+
+
+Participants: 10
+
+</details>
 
 <details>
 
