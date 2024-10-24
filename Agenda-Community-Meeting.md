@@ -25,7 +25,7 @@ Scott Murray: Is databroker still buildable with Rust 1.78? -> TODO: check this
 ## Links
 
 
-Participants: 10
+Participants: 7
 
 </details>
 
