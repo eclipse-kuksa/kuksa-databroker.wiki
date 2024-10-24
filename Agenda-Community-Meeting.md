@@ -17,6 +17,7 @@
 
 ## Report part
 Scott Murray: Is databroker still buildable with Rust 1.78? -> TODO: check this
+Sebastian Schildt: Will API v2 Velocitas SDK e mergedwith kuksa-python-sdk -> No not from the core development team but we would be open if somebody comes up with a proposal to have a look.
 
 ## Discussion part
 
