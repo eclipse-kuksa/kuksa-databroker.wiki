@@ -183,3 +183,218 @@ Set Speed || `Test Client> setValue Vehicle.Speed 332`
 Read Speed |`Test Client> getValue Vehicle.Speed` |
 Set target tripmeter |`Test Client> setTargetValue Vehicle.TripMeterReading 32` |
 Read target tripmeter  || `Test Client> getTargetValue Vehicle.TripMeterReading`
+
+
+# Testing Databroker kuksa.val.v2 API methods with grpcurl
+## rpc GetValue(GetValueRequest) returns (GetValueResponse);
+### Returned GRPC error codes:
+  * _**NOT_FOUND**_ if the requested signal doesn't exist
+
+```
+./grpcurl -d '{ "signal_id": { "path": "Path_doesnt_exist" } }' -plaintext localhost:55555 kuksa.val.v2.VAL.GetValue
+```
+  * _**UNAUTHENTICATED**_ if no credentials provided or credentials has expired
+
+  * _**PERMISSION_DENIED**_ if access is denied
+
+  * _**INVALID_ARGUMENT**_ if the request is empty or provided path is too long
+      > - MAX_REQUEST_PATH_LENGTH: usize = 1000;
+      > **Command:** -> provide a path longer than 1000 characters:
+```  		
+./grpcurl -d '{ "signal_id": { "path": "provide_path_too_long" } }' -plaintext localhost:55555 kuksa.val.v2.VAL.GetValue
+```
+
+
+## rpc GetValues(GetValuesRequest) returns (GetValuesResponse);
+### Returned GRPC error codes:
+  * _**NOT_FOUND**_ if any of the requested signals doesn't exist.
+
+```
+./grpcurl -d '{ "signal_ids": { "path": "Path_doesnt_exist" } }' -plaintext localhost:55555 kuksa.val.v2.VAL.GetValues
+```
+  * _**UNAUTHENTICATED**_ if no credentials provided or credentials has expired
+
+  * _**PERMISSION_DENIED**_ if access is denied for any of the requested signals.
+
+  * _**INVALID_ARGUMENT**_ if the request is empty or provided path is too long
+      > - MAX_REQUEST_PATH_LENGTH: usize = 1000;
+      > **Command:** -> provide a path longer than 1000 characters:
+```  		
+./grpcurl -d '{ "signal_ids": { "path": "provide_path_too_long" } }' -plaintext localhost:55555 kuksa.val.v2.VAL.GetValues
+```
+
+
+## rpc Subscribe(SubscribeRequest) returns (stream SubscribeResponse);
+### Returned GRPC error codes:
+  * _**NOT_FOUND**_ if any of the signals are non-existant.
+
+```
+./grpcurl -d '{ "signal_paths": ["Path_doesnt_exist"]}' -plaintext localhost:55555 kuksa.val.v2.VAL.Subscribe
+```
+  * _**UNAUTHENTICATED**_ if no credentials provided or credentials has expired
+
+  * _**PERMISSION_DENIED**_ if access is denied for any of the signals
+
+  * _**INVALID_ARGUMENT**_ if the request is empty or provided path is too long
+      > - MAX_REQUEST_PATH_LENGTH: usize = 1000;
+
+```  		
+./grpcurl -d '{ }' -plaintext localhost:55555 kuksa.val.v2.VAL.Subscribe
+```
+
+```  		
+./grpcurl -d '{ "signal_paths": ["provide_path_too_long"]}' -plaintext localhost:55555 kuksa.val.v2.VAL.Subscribe
+```
+
+
+## rpc SubscribeById(SubscribeByIdRequest) returns (stream SubscribeByIdResponse);
+### Returned GRPC error codes:
+  * _**NOT_FOUND**_ if any of the signals are non-existant.
+
+```
+./grpcurl -d '{ "signal_ids": [55555]}' -plaintext localhost:55555 kuksa.val.v2.VAL.SubscribeById
+```
+  * _**UNAUTHENTICATED**_ if no credentials provided or credentials has expired
+
+  * _**PERMISSION_DENIED**_ if access is denied for any of the signals
+
+  * _**INVALID_ARGUMENT**_ if the request is empty or provided path is too long
+      > - MAX_REQUEST_PATH_LENGTH: usize = 1000;
+
+```  		
+./grpcurl -d '{ }' -plaintext localhost:55555 kuksa.val.v2.VAL.SubscribeById
+```
+
+```  		
+./grpcurl -d '{ "signal_ids": ["provide_id_too_long"]}' -plaintext localhost:55555 kuksa.val.v2.VAL.SubscribeById
+```
+
+
+## rpc Actuate(ActuateRequest) returns (ActuateResponse);
+### Returned GRPC error codes:
+  * _**NOT_FOUND**_ if the actuator does not exist.
+
+```
+./grpcurl -d '{ "signal_id": { "path": "Path_doesnt_exist" },  "value": { "float": 75.5 }}' -plaintext localhost:55555 kuksa.val.v2.VAL.Actuate
+```
+  * _**UNAUTHENTICATED**_ if no credentials provided or credentials has expired
+
+  * _**PERMISSION_DENIED**_ if access is denied for the actuator
+
+  * _**UNAVAILABLE**_ if there is no provider currently providing the actuator
+
+```
+./grpcurl -d '{ "signal_id": { "path": "Vehicle.ADAS.PowerOptimizeLevel" },  "value": { "uint32": "5" }}' -plaintext localhost:55555 kuksa.val.v2.VAL.Actuate
+```
+  * _**INVALID_ARGUMENT**_
+
+   > * if the provided path is not an actuator
+
+```
+./grpcurl -d '{ "signal_id": { "path": "Vehicle.Speed" },  "value": { "float": "75.5" }}' -plaintext localhost:55555 kuksa.val.v2.VAL.Actuate
+```
+
+   > * if the data type used in the request does not match the data type of the addressed signal
+
+```
+./grpcurl -d '{ "signal_id": { "path": "Vehicle.Speed" },  "value": { "float": "75.5" }}' -plaintext localhost:55555 kuksa.val.v2.VAL.Actuate
+```
+   > * if the requested value is not accepted, e.g. if sending an unsupported enum value
+
+```
+./grpcurl -d '{ "signal_id": { "path": "Vehicle.Body.Lights.LightSwitch" },  "value": { "string": "NOT_ALLOWED_VALUE" }}' -plaintext localhost:55555 kuksa.val.v2.VAL.Actuate
+```
+   > * if the provided value is out of the min/max range specified
+```
+./grpcurl -d '{ "signal_id": { "path": "Vehicle.ADAS.PowerOptimizeLevel" },  "value": { "uint32": "50" }}' -plaintext localhost:55555 kuksa.val.v2.VAL.Actuate
+```
+
+
+## rpc BatchActuate(BatchActuateRequest) returns (BatchActuateResponse);
+### Returned GRPC error codes:
+  * _**NOT_FOUND**_ if any of the actuators are non-existant.
+```
+./grpcurl -d '{ "actuate_requests": [{ "signal_id": { "path": "Path_doesnt_exist" }, "value": { "float": 75.5 }}] }' -plaintext localhost:55555 kuksa.val.v2.VAL.BatchActuate
+```
+  * _**UNAUTHENTICATED**_ if no credentials provided or credentials has expired
+
+  * _**PERMISSION_DENIED**_ if access is denied for any of the actuators
+
+  * _**DATA_LOSS**_ is there is a internal TransmissionFailure
+
+  * _**UNAVAILABLE**_ if there is no provider currently providing an actuator
+```
+./grpcurl -d '{ "actuate_requests": [{ "signal_id": { "path": "Vehicle.ADAS.PowerOptimizeLevel" }, "value": { "uint32": "5" }}] }' -plaintext localhost:55555 kuksa.val.v2.VAL.BatchActuate
+```
+  * _**INVALID_ARGUMENT**_
+
+   > * if any of the provided path is not an actuator
+
+```
+./grpcurl -d '{ "actuate_requests": [{ "signal_id": { "path": "Vehicle.Speed" }, "value": { "float": 75.5 }}] }' -plaintext localhost:55555 kuksa.val.v2.VAL.BatchActuate
+```
+   > * if the data type used in the request does not match the data type of the addressed signal
+
+```
+./grpcurl -d '{ "actuate_requests": [{ "signal_id": { "path": "Vehicle.TripMeterReading" },  "value": { "string": "hello" }}] }' -plaintext localhost:55555 kuksa.val.v2.VAL.BatchActuate
+```
+   > * if the requested value is not accepted, e.g. if sending an unsupported enum value
+
+```
+./grpcurl -d '{ "actuate_requests": [{ "signal_id": { "path": "Vehicle.Body.Lights.LightSwitch" }, "value": { "string": "NOT_ALLOWED_VALUE" }}] }' -plaintext localhost:55555 kuksa.val.v2.VAL.BatchActuate
+```
+   > * if any of the provided actuators values are out of the min/max range specified
+```
+./grpcurl -d '{ "actuate_requests": [{ "signal_id": { "path": "Vehicle.ADAS.PowerOptimizeLevel" }, "value": { "float": 75.5 }}] }' -plaintext localhost:55555 kuksa.val.v2.VAL.BatchActuate
+```
+
+
+## rpc ListMetadata(ListMetadataRequest) returns (ListMetadataResponse);
+### Returned GRPC error codes:
+  * _**NOT_FOUND**_ if the specified root branch does not exist
+
+```
+./grpcurl -d '{ "root": "Path_doesnt_exist" }' -plaintext localhost:55555 kuksa.val.v2.VAL.ListMetadata
+```
+  * _**UNAUTHENTICATED**_ if no credentials provided or credentials has expired
+
+  * _**PERMISSION_DENIED**_ if access is denied
+
+  * _**INVALID_ARGUMENT**_ if the provided path or wildcard is wrong
+
+```  		
+./grpcurl -d '{ "root": "** **d. *Da" }' -plaintext localhost:55555 kuksa.val.v2.VAL.ListMetadata
+```
+
+
+## rpc PublishValue(PublishValueRequest) returns (PublishValueResponse);
+### Returned GRPC error codes:
+  * _**NOT_FOUND**_ if any of the signals are non-existant.
+
+```
+./grpcurl -d '{  "signal_id": { "path": "Path_doesnt_exist" },  "data_point": { "timestamp": "2024-10-29T12:04:31.463835877Z", "value": { "float": 75.5 }  }}' -plaintext localhost:55555 kuksa.val.v2.VAL.PublishValue
+```
+  * _**UNAUTHENTICATED**_ if no credentials provided or credentials has expired
+
+  * _**PERMISSION_DENIED**_ if access is denied for any of the signals
+
+  * _**INVALID_ARGUMENT**_
+
+   > * if the data type used in the request does not match the data type of the addressed signal
+```
+./grpcurl -d '{  "signal_id": { "path": "Vehicle.TripMeterReading" },  "data_point": { "timestamp": "2024-10-29T12:04:31.463835877Z", "value": { "string": "hello" }  }}' -plaintext localhost:55555 kuksa.val.v2.VAL.PublishValue
+```
+   > * if the published value is not accepted, e.g. if sending an unsupported enum value
+```
+./grpcurl -d '{  "signal_id": { "path": "Vehicle.Body.Lights.LightSwitch" },  "data_point": { "timestamp": "2024-10-29T12:04:31.463835877Z", "value": { "string": "NOT_ALLOWED_VALUE" }  }}' -plaintext localhost:55555 kuksa.val.v2.VAL.PublishValue
+```
+   > * if the published value is out of the min/max range specified
+```
+./grpcurl -d '{  "signal_id": { "path": "Vehicle.ADAS.PowerOptimizeLevel" },  "data_point": { "timestamp": "2024-10-29T12:04:31.463835877Z", "value": { "float": 75.5 }  }}' -plaintext localhost:55555 kuksa.val.v2.VAL.PublishValue
+```
+
+
+## rpc GetServerInfo(GetServerInfoRequest) returns (GetServerInfoResponse);
+```
+./grpcurl -plaintext localhost:55555 kuksa.val.v2.VAL.GetServerInfo
+```
