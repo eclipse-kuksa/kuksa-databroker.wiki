@@ -204,6 +204,7 @@ Read target tripmeter  || `Test Client> getTargetValue Vehicle.TripMeterReading`
 ./grpcurl -d '{ "signal_id": { "path": "provide_path_too_long" } }' -plaintext localhost:55555 kuksa.val.v2.VAL.GetValue
 ```
 
+<br/>
 
 **rpc GetValues(GetValuesRequest) returns (GetValuesResponse);**
 **Returned GRPC error codes:**
@@ -223,6 +224,7 @@ Read target tripmeter  || `Test Client> getTargetValue Vehicle.TripMeterReading`
 ./grpcurl -d '{ "signal_ids": { "path": "provide_path_too_long" } }' -plaintext localhost:55555 kuksa.val.v2.VAL.GetValues
 ```
 
+<br/>
 
 **rpc Subscribe(SubscribeRequest) returns (stream SubscribeResponse);**
 **Returned GRPC error codes:**
@@ -246,6 +248,7 @@ Read target tripmeter  || `Test Client> getTargetValue Vehicle.TripMeterReading`
 ./grpcurl -d '{ "signal_paths": ["provide_path_too_long"]}' -plaintext localhost:55555 kuksa.val.v2.VAL.Subscribe
 ```
 
+<br/>
 
 **rpc SubscribeById(SubscribeByIdRequest) returns (stream SubscribeByIdResponse);**
 **Returned GRPC error codes:**
@@ -269,6 +272,7 @@ Read target tripmeter  || `Test Client> getTargetValue Vehicle.TripMeterReading`
 ./grpcurl -d '{ "signal_ids": ["provide_id_too_long"]}' -plaintext localhost:55555 kuksa.val.v2.VAL.SubscribeById
 ```
 
+<br/>
 
 **rpc Actuate(ActuateRequest) returns (ActuateResponse);**
 **Returned GRPC error codes:**
@@ -309,6 +313,7 @@ Read target tripmeter  || `Test Client> getTargetValue Vehicle.TripMeterReading`
 ./grpcurl -d '{ "signal_id": { "path": "Vehicle.ADAS.PowerOptimizeLevel" },  "value": { "uint32": "50" }}' -plaintext localhost:55555 kuksa.val.v2.VAL.Actuate
 ```
 
+<br/>
 
 **rpc BatchActuate(BatchActuateRequest) returns (BatchActuateResponse);**
 **Returned GRPC error codes:**
@@ -348,6 +353,7 @@ Read target tripmeter  || `Test Client> getTargetValue Vehicle.TripMeterReading`
 ./grpcurl -d '{ "actuate_requests": [{ "signal_id": { "path": "Vehicle.ADAS.PowerOptimizeLevel" }, "value": { "float": 75.5 }}] }' -plaintext localhost:55555 kuksa.val.v2.VAL.BatchActuate
 ```
 
+<br/>
 
 **rpc ListMetadata(ListMetadataRequest) returns (ListMetadataResponse);**
 **Returned GRPC error codes:**
@@ -366,6 +372,7 @@ Read target tripmeter  || `Test Client> getTargetValue Vehicle.TripMeterReading`
 ./grpcurl -d '{ "root": "** **d. *Da" }' -plaintext localhost:55555 kuksa.val.v2.VAL.ListMetadata
 ```
 
+<br/>
 
 **rpc PublishValue(PublishValueRequest) returns (PublishValueResponse);**
 **Returned GRPC error codes:**
@@ -393,6 +400,7 @@ Read target tripmeter  || `Test Client> getTargetValue Vehicle.TripMeterReading`
 ./grpcurl -d '{  "signal_id": { "path": "Vehicle.ADAS.PowerOptimizeLevel" },  "data_point": { "timestamp": "2024-10-29T12:04:31.463835877Z", "value": { "float": 75.5 }  }}' -plaintext localhost:55555 kuksa.val.v2.VAL.PublishValue
 ```
 
+<br/>
 
 **rpc GetServerInfo(GetServerInfoRequest) returns (GetServerInfoResponse);**
 ```
