@@ -193,8 +193,11 @@ Read target tripmeter  || `Test Client> getTargetValue Vehicle.TripMeterReading`
 ```
 ./grpcurl -d '{ "signal_id": { "path": "Path_doesnt_exist" } }' -plaintext localhost:55555 kuksa.val.v2.VAL.GetValue
 ```
-  * _**UNAUTHENTICATED**_ if no credentials provided or credentials has expired
+  * _**UNAUTHENTICATED**_ if no credentials provided or credentials has expired (start databroker with `--jwt-public-key certificates/jwt/jwt.key.pub`)
 
+```
+./grpcurl -d '{ "signal_id": { "path": "Vehicle.Speed" } }' -plaintext localhost:55555 kuksa.val.v2.VAL.GetValue
+```
   * _**PERMISSION_DENIED**_ if access is denied
 
   * _**INVALID_ARGUMENT**_ if the request is empty or provided path is too long
@@ -213,7 +216,10 @@ Read target tripmeter  || `Test Client> getTargetValue Vehicle.TripMeterReading`
 ```
 ./grpcurl -d '{ "signal_ids": { "path": "Path_doesnt_exist" } }' -plaintext localhost:55555 kuksa.val.v2.VAL.GetValues
 ```
-  * _**UNAUTHENTICATED**_ if no credentials provided or credentials has expired
+  * _**UNAUTHENTICATED**_ if no credentials provided or credentials has expired (start databroker with `--jwt-public-key certificates/jwt/jwt.key.pub`)
+```
+./grpcurl -d '{ "signal_ids": { "path": "Vehicle.Speed" } }' -plaintext localhost:55555 kuksa.val.v2.VAL.GetValues
+```
 
   * _**PERMISSION_DENIED**_ if access is denied for any of the requested signals.
 
@@ -233,7 +239,10 @@ Read target tripmeter  || `Test Client> getTargetValue Vehicle.TripMeterReading`
 ```
 ./grpcurl -d '{ "signal_paths": ["Path_doesnt_exist"]}' -plaintext localhost:55555 kuksa.val.v2.VAL.Subscribe
 ```
-  * _**UNAUTHENTICATED**_ if no credentials provided or credentials has expired
+  * _**UNAUTHENTICATED**_ if no credentials provided or credentials has expired (start databroker with `--jwt-public-key certificates/jwt/jwt.key.pub`)
+```
+./grpcurl -d '{ "signal_paths": ["Vehicle.Speed"]}' -plaintext localhost:55555 kuksa.val.v2.VAL.Subscribe
+```
 
   * _**PERMISSION_DENIED**_ if access is denied for any of the signals
 
@@ -257,7 +266,10 @@ Read target tripmeter  || `Test Client> getTargetValue Vehicle.TripMeterReading`
 ```
 ./grpcurl -d '{ "signal_ids": [55555]}' -plaintext localhost:55555 kuksa.val.v2.VAL.SubscribeById
 ```
-  * _**UNAUTHENTICATED**_ if no credentials provided or credentials has expired
+  * _**UNAUTHENTICATED**_ if no credentials provided or credentials has expired (start databroker with `--jwt-public-key certificates/jwt/jwt.key.pub`)
+```
+./grpcurl -d '{ "signal_ids": [882]}' -plaintext localhost:55555 kuksa.val.v2.VAL.SubscribeById
+```
 
   * _**PERMISSION_DENIED**_ if access is denied for any of the signals
 
@@ -281,7 +293,10 @@ Read target tripmeter  || `Test Client> getTargetValue Vehicle.TripMeterReading`
 ```
 ./grpcurl -d '{ "signal_id": { "path": "Path_doesnt_exist" },  "value": { "float": 75.5 }}' -plaintext localhost:55555 kuksa.val.v2.VAL.Actuate
 ```
-  * _**UNAUTHENTICATED**_ if no credentials provided or credentials has expired
+  * _**UNAUTHENTICATED**_ if no credentials provided or credentials has expired (start databroker with `--jwt-public-key certificates/jwt/jwt.key.pub`)
+```
+./grpcurl -d '{ "signal_id": { "path": "Vehicle.Speed" },  "value": { "float": 75.5 }}' -plaintext localhost:55555 kuksa.val.v2.VAL.Actuate
+```
 
   * _**PERMISSION_DENIED**_ if access is denied for the actuator
 
@@ -321,7 +336,10 @@ Read target tripmeter  || `Test Client> getTargetValue Vehicle.TripMeterReading`
 ```
 ./grpcurl -d '{ "actuate_requests": [{ "signal_id": { "path": "Path_doesnt_exist" }, "value": { "float": 75.5 }}] }' -plaintext localhost:55555 kuksa.val.v2.VAL.BatchActuate
 ```
-  * _**UNAUTHENTICATED**_ if no credentials provided or credentials has expired
+  * _**UNAUTHENTICATED**_ if no credentials provided or credentials has expired (start databroker with `--jwt-public-key certificates/jwt/jwt.key.pub`)
+```
+./grpcurl -d '{ "actuate_requests": [{ "signal_id": { "path": "Vehicle.Speed" }, "value": { "float": 75.5 }}] }' -plaintext localhost:55555 kuksa.val.v2.VAL.BatchActuate
+```
 
   * _**PERMISSION_DENIED**_ if access is denied for any of the actuators
 
@@ -362,7 +380,10 @@ Read target tripmeter  || `Test Client> getTargetValue Vehicle.TripMeterReading`
 ```
 ./grpcurl -d '{ "root": "Path_doesnt_exist" }' -plaintext localhost:55555 kuksa.val.v2.VAL.ListMetadata
 ```
-  * _**UNAUTHENTICATED**_ if no credentials provided or credentials has expired
+  * _**UNAUTHENTICATED**_ if no credentials provided or credentials has expired (start databroker with `--jwt-public-key certificates/jwt/jwt.key.pub`)
+```
+./grpcurl -d '{ "root": "Vehicle.Speed" }' -plaintext localhost:55555 kuksa.val.v2.VAL.ListMetadata
+```
 
   * _**PERMISSION_DENIED**_ if access is denied
 
@@ -381,7 +402,10 @@ Read target tripmeter  || `Test Client> getTargetValue Vehicle.TripMeterReading`
 ```
 ./grpcurl -d '{  "signal_id": { "path": "Path_doesnt_exist" },  "data_point": { "timestamp": "2024-10-29T12:04:31.463835877Z", "value": { "float": 75.5 }  }}' -plaintext localhost:55555 kuksa.val.v2.VAL.PublishValue
 ```
-  * _**UNAUTHENTICATED**_ if no credentials provided or credentials has expired
+  * _**UNAUTHENTICATED**_ if no credentials provided or credentials has expired (start databroker with `--jwt-public-key certificates/jwt/jwt.key.pub`)
+```
+./grpcurl -d '{  "signal_id": { "path": "Vehicle.Speed" },  "data_point": { "timestamp": "2024-10-29T12:04:31.463835877Z", "value": { "float": 75.5 }  }}' -plaintext localhost:55555 kuksa.val.v2.VAL.PublishValue
+```
 
   * _**PERMISSION_DENIED**_ if access is denied for any of the signals
 
