@@ -186,8 +186,8 @@ Read target tripmeter  || `Test Client> getTargetValue Vehicle.TripMeterReading`
 
 
 # Testing Databroker kuksa.val.v2 API methods with grpcurl
-## rpc GetValue(GetValueRequest) returns (GetValueResponse);
-### Returned GRPC error codes:
+**rpc GetValue(GetValueRequest) returns (GetValueResponse);**
+**Returned GRPC error codes:**
   * _**NOT_FOUND**_ if the requested signal doesn't exist
 
 ```
@@ -205,8 +205,8 @@ Read target tripmeter  || `Test Client> getTargetValue Vehicle.TripMeterReading`
 ```
 
 
-## rpc GetValues(GetValuesRequest) returns (GetValuesResponse);
-### Returned GRPC error codes:
+**rpc GetValues(GetValuesRequest) returns (GetValuesResponse);**
+**Returned GRPC error codes:**
   * _**NOT_FOUND**_ if any of the requested signals doesn't exist.
 
 ```
@@ -224,8 +224,8 @@ Read target tripmeter  || `Test Client> getTargetValue Vehicle.TripMeterReading`
 ```
 
 
-## rpc Subscribe(SubscribeRequest) returns (stream SubscribeResponse);
-### Returned GRPC error codes:
+**rpc Subscribe(SubscribeRequest) returns (stream SubscribeResponse);**
+**Returned GRPC error codes:**
   * _**NOT_FOUND**_ if any of the signals are non-existant.
 
 ```
@@ -247,8 +247,8 @@ Read target tripmeter  || `Test Client> getTargetValue Vehicle.TripMeterReading`
 ```
 
 
-## rpc SubscribeById(SubscribeByIdRequest) returns (stream SubscribeByIdResponse);
-### Returned GRPC error codes:
+**rpc SubscribeById(SubscribeByIdRequest) returns (stream SubscribeByIdResponse);**
+**Returned GRPC error codes:**
   * _**NOT_FOUND**_ if any of the signals are non-existant.
 
 ```
@@ -270,8 +270,8 @@ Read target tripmeter  || `Test Client> getTargetValue Vehicle.TripMeterReading`
 ```
 
 
-## rpc Actuate(ActuateRequest) returns (ActuateResponse);
-### Returned GRPC error codes:
+**rpc Actuate(ActuateRequest) returns (ActuateResponse);**
+**Returned GRPC error codes:**
   * _**NOT_FOUND**_ if the actuator does not exist.
 
 ```
@@ -310,8 +310,8 @@ Read target tripmeter  || `Test Client> getTargetValue Vehicle.TripMeterReading`
 ```
 
 
-## rpc BatchActuate(BatchActuateRequest) returns (BatchActuateResponse);
-### Returned GRPC error codes:
+**rpc BatchActuate(BatchActuateRequest) returns (BatchActuateResponse);**
+**Returned GRPC error codes:**
   * _**NOT_FOUND**_ if any of the actuators are non-existant.
 ```
 ./grpcurl -d '{ "actuate_requests": [{ "signal_id": { "path": "Path_doesnt_exist" }, "value": { "float": 75.5 }}] }' -plaintext localhost:55555 kuksa.val.v2.VAL.BatchActuate
@@ -349,8 +349,8 @@ Read target tripmeter  || `Test Client> getTargetValue Vehicle.TripMeterReading`
 ```
 
 
-## rpc ListMetadata(ListMetadataRequest) returns (ListMetadataResponse);
-### Returned GRPC error codes:
+**rpc ListMetadata(ListMetadataRequest) returns (ListMetadataResponse);**
+**Returned GRPC error codes:**
   * _**NOT_FOUND**_ if the specified root branch does not exist
 
 ```
@@ -367,8 +367,8 @@ Read target tripmeter  || `Test Client> getTargetValue Vehicle.TripMeterReading`
 ```
 
 
-## rpc PublishValue(PublishValueRequest) returns (PublishValueResponse);
-### Returned GRPC error codes:
+**rpc PublishValue(PublishValueRequest) returns (PublishValueResponse);**
+**Returned GRPC error codes:**
   * _**NOT_FOUND**_ if any of the signals are non-existant.
 
 ```
@@ -394,7 +394,7 @@ Read target tripmeter  || `Test Client> getTargetValue Vehicle.TripMeterReading`
 ```
 
 
-## rpc GetServerInfo(GetServerInfoRequest) returns (GetServerInfoResponse);
+**rpc GetServerInfo(GetServerInfoRequest) returns (GetServerInfoResponse);**
 ```
 ./grpcurl -plaintext localhost:55555 kuksa.val.v2.VAL.GetServerInfo
 ```
