@@ -3,6 +3,36 @@
 
 <details>
 
+<summary>2024-11-07</summary>
+
+# Agenda
+* Presentation: 
+* Report:
+* Discussion: 
+https://github.com/eclipse-kuksa/kuksa-incubation/issues/14
+
+
+# Outcome
+## Presentation part
+
+## Report part
+
+## Discussion part
+CAN Provider Rust
+* 2 weeks done (OSS clearance) once cleared PR will be raised. 
+* same configurable approach as python provider
+
+
+# Summary
+## Links
+
+
+Participants: 5
+
+</details>
+
+<details>
+
 <summary>2024-10-24</summary>
 
 # Agenda
