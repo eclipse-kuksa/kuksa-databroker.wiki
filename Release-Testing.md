@@ -185,7 +185,18 @@ Set target tripmeter |`Test Client> setTargetValue Vehicle.TripMeterReading 32` 
 Read target tripmeter  || `Test Client> getTargetValue Vehicle.TripMeterReading`
 
 
-# Testing Databroker kuksa.val.v2 API methods with grpcurl
+# Testing Databroker kuksa.val.v2 API methods with gRPCurl
+
+There are multiple ways to install [gRPCurl](https://github.com/fullstorydev/grpcurl).
+If you have a working Docker environment using Docker might be the most simple solution.
+If using Docker the examples in this section needs to be adapted similar to the example below.
+
+```bash
+docker run --network=host fullstorydev/grpcurl  -d '{ "root": "Vehicle.Speed" }' -plaintext localhost:55555 kuksa.val.v2.VAL.ListMetadata
+```
+
+## GetValue
+
 **rpc GetValue(GetValueRequest) returns (GetValueResponse);**<br/>
 **Returned GRPC error codes:**
   * _**NOT_FOUND**_ if the requested signal doesn't exist
@@ -209,6 +220,8 @@ Read target tripmeter  || `Test Client> getTargetValue Vehicle.TripMeterReading`
 
 <br/>
 
+## GetValues
+
 **rpc GetValues(GetValuesRequest) returns (GetValuesResponse);**<br/>
 **Returned GRPC error codes:**
   * _**NOT_FOUND**_ if any of the requested signals doesn't exist.
@@ -231,6 +244,8 @@ Read target tripmeter  || `Test Client> getTargetValue Vehicle.TripMeterReading`
 ```
 
 <br/>
+
+## Subscribe
 
 **rpc Subscribe(SubscribeRequest) returns (stream SubscribeResponse);**<br/>
 **Returned GRPC error codes:**
@@ -259,6 +274,8 @@ Read target tripmeter  || `Test Client> getTargetValue Vehicle.TripMeterReading`
 
 <br/>
 
+## SubscribeById
+
 **rpc SubscribeById(SubscribeByIdRequest) returns (stream SubscribeByIdResponse);**<br/>
 **Returned GRPC error codes:**
   * _**NOT_FOUND**_ if any of the signals are non-existant.
@@ -285,6 +302,8 @@ Read target tripmeter  || `Test Client> getTargetValue Vehicle.TripMeterReading`
 ```
 
 <br/>
+
+## Actuate
 
 **rpc Actuate(ActuateRequest) returns (ActuateResponse);**<br/>
 **Returned GRPC error codes:**
@@ -330,6 +349,8 @@ Read target tripmeter  || `Test Client> getTargetValue Vehicle.TripMeterReading`
 
 <br/>
 
+## BatchActuate
+
 **rpc BatchActuate(BatchActuateRequest) returns (BatchActuateResponse);**<br/>
 **Returned GRPC error codes:**
   * _**NOT_FOUND**_ if any of the actuators are non-existant.
@@ -373,6 +394,8 @@ Read target tripmeter  || `Test Client> getTargetValue Vehicle.TripMeterReading`
 
 <br/>
 
+## ListMetadata
+
 **rpc ListMetadata(ListMetadataRequest) returns (ListMetadataResponse);**<br/>
 **Returned GRPC error codes:**
   * _**NOT_FOUND**_ if the specified root branch does not exist
@@ -394,6 +417,8 @@ Read target tripmeter  || `Test Client> getTargetValue Vehicle.TripMeterReading`
 ```
 
 <br/>
+
+## PublishValue
 
 **rpc PublishValue(PublishValueRequest) returns (PublishValueResponse);**<br/>
 **Returned GRPC error codes:**
@@ -425,6 +450,8 @@ Read target tripmeter  || `Test Client> getTargetValue Vehicle.TripMeterReading`
 ```
 
 <br/>
+
+## GetServerInfo
 
 **rpc GetServerInfo(GetServerInfoRequest) returns (GetServerInfoResponse);**
 ```
