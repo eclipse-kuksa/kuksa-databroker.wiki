@@ -4,7 +4,6 @@ For testing purposes we need components in other repositories, and if it is plan
 For reference:
 
 * [kuksa-python-sdk (kuksa-client) release process](https://github.com/eclipse-kuksa/kuksa-python-sdk/wiki/Release-Process)
-* [kuksa.val.feeders release process](https://github.com/eclipse/kuksa.val.feeders/wiki/Release-Process)
 
 See also content of previous releases
 
@@ -112,7 +111,7 @@ References:
 
 # Docker containers
 
-Trigger databroker and datarboker-cli builds manually (only needed if NOT triggering automated flow above)
+Trigger databroker and databroker-cli builds manually (only needed if NOT triggering automated flow above)
 
 # Create Databroker Github release
 
