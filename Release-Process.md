@@ -108,12 +108,18 @@ References:
 
 ![image](https://github.com/eclipse-kuksa/kuksa-databroker/assets/30996601/f8039350-e748-47ac-a9f0-d332a634bb51)
 
+## Action after automated release flow
 
-# Docker containers
+* Manually select previous release and generate release notes
+* Copy instructions based on previous release (part above `## What's Changed`), i.e. information on how to fetch from docker
+* Also say something about the included  files
+* Select "Set as a pre-release "
+
+# Docker containers (Not if using Automated Flow)
 
 Trigger databroker and databroker-cli builds manually (only needed if NOT triggering automated flow above)
 
-# Create Databroker Github release
+# Create Databroker Github release (Not if using Automated Flow)
 
 
 * Tag the repo and upload tag
