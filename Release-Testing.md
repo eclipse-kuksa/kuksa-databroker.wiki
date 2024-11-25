@@ -40,9 +40,11 @@ kuksa.val.v1 > get Vehicle.Speed
 Vehicle.Speed: 44.00 km/h
 ```
 
-## Feeder smoke tests
+## Provider smoke tests
 
-### DBC2VAL
+We want to know if providers work - if not we need to know why
+
+### CAN Provider
 
 They rely on the client, so some testing is necessary. Two options exist, either build and install kuksa-client locally, or upload an alpha package to pypi. Testing with an uploaded package is preferable as that also tests that Pypi packaging works as expected.
 
@@ -153,7 +155,7 @@ Verify first that `Databroker:main` is recently built and there is no pending/qu
 
 ```
 erik@debian3:~/kuksa.val/kuksa_databroker$ docker pull ghcr.io/eclipse-kuksa/kuksa-databroker:main
-erik@debian3:~/kuksa.val/kuksa_databroker$ docker run --rm -it  -p 55555:55555/tcp -v /home/erik/kuksa-common/tls:/tls -v /home/erik/kuksa-common/jwt:/jwt   ghcr.io/eclipse-kuksa/kuksa-databroker:main --tls-cert /tls/Server.pem --tls-private-key /tls/Server.key --jwt-public-key /jwt/jwt.key.pub
+erik@debian3:~/kuksa.val/kuksa_databroker$ docker run --net=host --rm -it  -p 55555:55555/tcp -v /home/erik/kuksa-databroker/certificates:/tls -v /home/erik/kuksa-common/jwt:/jwt   ghcr.io/eclipse-kuksa/kuksa-databroker:main --tls-cert /tls/Server.pem --tls-private-key /tls/Server.key --jwt-public-key /jwt/jwt.key.pub
 ```
 
 *Then repeat test for local build*
@@ -191,9 +193,28 @@ There are multiple ways to install [gRPCurl](https://github.com/fullstorydev/grp
 If you have a working Docker environment using Docker might be the most simple solution.
 If using Docker the examples in this section needs to be adapted similar to the example below.
 
+## Smoke Test
+
 ```bash
 docker run --network=host fullstorydev/grpcurl  -d '{ "root": "Vehicle.Speed" }' -plaintext localhost:55555 kuksa.val.v2.VAL.ListMetadata
 ```
+
+Expect something like
+
+```
+{
+  "metadata": [
+    {
+      "id": 882,
+      "dataType": "DATA_TYPE_FLOAT",
+      "entryType": "ENTRY_TYPE_SENSOR",
+      "description": "Vehicle speed.",
+      "unit": "km/h"
+    }
+  ]
+}
+```
+
 
 ## GetValue
 
@@ -456,4 +477,14 @@ docker run --network=host fullstorydev/grpcurl  -d '{ "root": "Vehicle.Speed" }'
 **rpc GetServerInfo(GetServerInfoRequest) returns (GetServerInfoResponse);**
 ```
 ./grpcurl -plaintext localhost:55555 kuksa.val.v2.VAL.GetServerInfo
+```
+
+Expect something like below
+
+```
+{
+  "name": "databroker",
+  "version": "0.4.7-dev.1",
+  "commitHash": "8d9a3b25471dde2779322f5d2358fa225582ef3b"
+}
 ```
