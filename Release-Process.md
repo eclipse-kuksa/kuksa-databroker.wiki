@@ -114,12 +114,15 @@ Then trigger build
 
 (we could later possibly let it be automatically triggered by the tag push)
 
+*Right now starting from main will not create a valid release due to tag name selected*
+
 
 ![image](https://github.com/eclipse-kuksa/kuksa-databroker/assets/30996601/f8039350-e748-47ac-a9f0-d332a634bb51)
 
 ## Action after automated release flow
 
 * Manually select previous release and generate release notes
+  * Change tag to only X.Y.Z if needed
 * Copy instructions based on previous release (part above `## What's Changed`), i.e. information on how to fetch from docker
 * Also say something about the included  files
 * Select "Set as a pre-release "
@@ -140,7 +143,15 @@ Trigger databroker and databroker-cli builds manually (only needed if NOT trigge
 * Also say something about the included  files
 * Select "Set as a pre-release "
 
+# Create a release branch (If not already done)
 
+Suggested `release/X.Y.Z`. This is if anyone prefers a branch, possibly together with a tag. Seems like Yocto/AGL benefits from this
+
+# Inform Project Lead
+
+It is the official project lead that needs to approve that the release is marked as an official release and as latest release
+
+# Update main to point to new version
 
 
 # Checklist Template
