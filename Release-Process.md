@@ -143,9 +143,10 @@ Trigger databroker and databroker-cli builds manually (only needed if NOT trigge
 * Also say something about the included  files
 * Select "Set as a pre-release "
 
-# Create a release branch (If not already done)
+# Create a release & maintenance branches (If not already done)
 
-Suggested `release/X.Y.Z`. This is if anyone prefers a branch, possibly together with a tag. Seems like Yocto/AGL benefits from this
+* Create `release/X.Y.Z`, e.g. `release/0.5.0`. This is if anyone prefers a branch, possibly together with a tag, to reference this particular release. Seems like Yocto/AGL benefits from this
+* Create a patch branch of the form `0.5.X`, this is for patches, if any
 
 # Inform Project Lead
 
@@ -153,6 +154,8 @@ It is the official project lead that needs to approve that the release is marked
 
 # Update main to point to new version
 
+Update to something like `0.6.0-dev.0`
+Can be done by running `scripts/prepare_release.sh <version>`
 
 # Checklist Template
 
