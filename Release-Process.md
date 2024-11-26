@@ -106,6 +106,15 @@ References:
 
 # Automated Release Workflow
 
+Create and upload tag
+
+![image](https://github.com/user-attachments/assets/4af80335-6f95-4244-aeda-26110d4559f1)
+
+Then trigger build
+
+(we could later possibly let it be automatically triggered by the tag push)
+
+
 ![image](https://github.com/eclipse-kuksa/kuksa-databroker/assets/30996601/f8039350-e748-47ac-a9f0-d332a634bb51)
 
 ## Action after automated release flow
