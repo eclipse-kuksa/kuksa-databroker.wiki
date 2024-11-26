@@ -290,8 +290,9 @@ Expect something like
 
   * _**PERMISSION_DENIED**_ if access is denied for any of the signals
 
-  * _**INVALID_ARGUMENT**_ if the request is empty or provided path is too long
+  * _**INVALID_ARGUMENT**_ if the request is empty or provided path is too long or buffer_size too big.
       > - MAX_REQUEST_PATH_LENGTH: usize = 1000;
+      > - If subscription buffer_size exceeds 1000;
 
 ```  		
 ./grpcurl -d '{ }' -plaintext localhost:55555 kuksa.val.v2.VAL.Subscribe
@@ -300,6 +301,10 @@ Expect something like
 ```  		
 ./grpcurl -d '{ "signal_paths": ["provide_path_too_long"]}' -plaintext localhost:55555 kuksa.val.v2.VAL.Subscribe
 ```
+
+``` 
+./grpcurl -d '{ "signal_paths": ["Vehicle.Speed"], "buffer_size": 10000}' -plaintext localhost:55555 kuksa.val.v2.VAL.Subscribe
+``` 
 
 <br/>
 
@@ -319,8 +324,9 @@ Expect something like
 
   * _**PERMISSION_DENIED**_ if access is denied for any of the signals
 
-  * _**INVALID_ARGUMENT**_ if the request is empty or provided path is too long
+  * _**INVALID_ARGUMENT**_ if the request is empty or provided path is too long or buffer_size too big.
       > - MAX_REQUEST_PATH_LENGTH: usize = 1000;
+      > - If subscription buffer_size exceeds 1000;
 
 ```  		
 ./grpcurl -d '{ }' -plaintext localhost:55555 kuksa.val.v2.VAL.SubscribeById
@@ -328,6 +334,10 @@ Expect something like
 
 ```  		
 ./grpcurl -d '{ "signal_ids": ["provide_id_too_long"]}' -plaintext localhost:55555 kuksa.val.v2.VAL.SubscribeById
+```
+
+```
+./grpcurl -d '{ "signal_ids": [54], "buffer_size": 10000}' -plaintext localhost:55555 kuksa.val.v2.VAL.SubscribeById
 ```
 
 <br/>
