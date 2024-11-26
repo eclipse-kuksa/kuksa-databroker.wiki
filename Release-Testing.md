@@ -10,6 +10,14 @@ The intention of the release test is to do a reasonable regression test. It is a
 * CI Docker builds on latest master has succeeded
 * Pre-release of kuksa-client exists on [PyPI](https://pypi.org/project/kuksa-client/#history) (If dependencies exist)
 
+# Test regressions in Kuksa Python SDK
+
+[Kuksa Python SDK](https://github.com/eclipse-kuksa/kuksa-python-sdk) use Kuksa Databroker as a submodule to get access to Proto files.
+Update the submodule reference and create a (draft) pull request and check CI results.
+
+* If it succeeds hopefully everything is good
+* If it fails check if the failure is expected
+  * For example intended backward incompatible changes in Databroker
 
 # Basic testing with Databroker (Insecure, No TLS)
 
