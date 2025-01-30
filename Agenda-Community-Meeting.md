@@ -37,6 +37,11 @@ Disabled on Databroker by default [sdv.databroker.v1.Broker](https://github.com/
 Disabled on Databroker by default [sdv.databroker.v1.Collector](https://github.com/eclipse-kuksa/kuksa-databroker/blob/main/proto/sdv/databroker/v1/collector.proto) (Deprecated!)
 
 Databroker API kuksa.val.v2 is only supported by C++ since SDK v0.6.0, but it is disabled by default.
+To enable it in Velocitas apps please set env variable in context of app:
+
+export KUKSA_DATABROKER_API=kuksa.val.v2
+
+https://www.automotivelinux.org/  That is Yocto based, and should have kuksa support out of the box for newer version
 ```
 
 Participants: 12
