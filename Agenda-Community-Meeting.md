@@ -3,6 +3,36 @@
 
 <details>
 
+<summary>2025-01-30</summary>
+
+# Agenda
+* Presentation: 
+   * Presentation of can-protocol-adapter (OBD ISOTP) (Raviprasad and Team)
+* Report:
+   * Performance improvements by removing tcp keep-alive signal (Lukas)
+* Discussion: 
+
+
+# Outcome
+## Presentation part
+Possible features:
+* Transformation/Mapping options
+* CAN RAW
+## Report part
+
+## Discussion part
+Feature request: VSS ids instead of databroker internal ids
+
+# Summary
+## Links
+
+
+Participants: 12
+
+</details>
+
+<details>
+
 <summary>2024-11-07</summary>
 
 # Agenda
