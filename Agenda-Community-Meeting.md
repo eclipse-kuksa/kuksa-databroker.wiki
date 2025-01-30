@@ -25,7 +25,19 @@ Feature request: VSS ids instead of databroker internal ids
 
 # Summary
 ## Links
+taken from chat:
+```
+--enable-databroker-v1 Enable sdv.databroker.v1 (GRPC) service
 
+Kuksa Databroker implements the following gRPC service interfaces:
+
+Enabled on Databroker by default [kuksa.val.v2.VAL](https://github.com/eclipse-kuksa/kuksa-databroker/blob/main/proto/kuksa/val/v2/val.proto)
+Enabled on Databroker by default [kuksa.val.v1.VAL](https://github.com/eclipse-kuksa/kuksa-databroker/blob/main/proto/kuksa/val/v1/val.proto) (Deprecated!)
+Disabled on Databroker by default [sdv.databroker.v1.Broker](https://github.com/eclipse-kuksa/kuksa-databroker/blob/main/proto/sdv/databroker/v1/broker.proto) (Deprecated!)
+Disabled on Databroker by default [sdv.databroker.v1.Collector](https://github.com/eclipse-kuksa/kuksa-databroker/blob/main/proto/sdv/databroker/v1/collector.proto) (Deprecated!)
+
+Databroker API kuksa.val.v2 is only supported by C++ since SDK v0.6.0, but it is disabled by default.
+```
 
 Participants: 12
 
