@@ -3,6 +3,31 @@
 
 <details>
 
+<summary>2025-02-13</summary>
+
+# Agenda
+* Presentation: 
+* Report:
+   * Performance improvements by removing tcp keep-alive signal and more configurable socket library:
+     https://github.com/eclipse-kuksa/kuksa-databroker/pull/137
+   * Otel feature merged. Documentation: https://github.com/eclipse-kuksa/kuksa-databroker/tree/main/doc/opentelemetry
+* Discussion: 
+
+
+# Outcome
+## Presentation part
+## Report part
+## Discussion part
+# Summary
+## Links
+
+Participants: 6
+
+</details>
+
+
+<details>
+
 <summary>2025-01-30</summary>
 
 # Agenda
