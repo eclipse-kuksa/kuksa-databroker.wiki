@@ -22,7 +22,7 @@ https://github.com/eclipse-kuksa/kuksa-databroker/pull/141
 https://www.w3.org/TR/viss2-core/#filter-request
 ## Discussion part
 Where to have proto files?
-* Lukas: only an interface definition could be separated
+* Lukas: only an interface definition could be separated from databroker
 * Björn: Github Version Control would be nice add on with own repo
 # Summary
 ## Links
