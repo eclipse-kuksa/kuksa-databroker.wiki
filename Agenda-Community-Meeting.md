@@ -8,6 +8,8 @@
 # Agenda
 * Presentation: 
 * Report:
+    * cpp client in kuksa-incubation
+    * early stage PoC filter request of VISS
 * Discussion: 
     * proto files in own repository? 
 
@@ -15,11 +17,17 @@
 # Outcome
 ## Presentation part
 ## Report part
+early stage PoC filter request of VISS
+https://github.com/eclipse-kuksa/kuksa-databroker/pull/141
+https://www.w3.org/TR/viss2-core/#filter-request
 ## Discussion part
+Where to have proto files?
+* Lukas: only an interface definition could be separated
+* Björn: Github Version Control would be nice add on with own repo
 # Summary
 ## Links
 
-Participants: 
+Participants: 10
 
 </details>
 
