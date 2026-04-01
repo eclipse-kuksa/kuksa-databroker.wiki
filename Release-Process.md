@@ -25,35 +25,25 @@ See also content of previous releases
 # Release Process in short
 
 1. Merge all functional changes that should be included
-
 3. Perform testing according to https://github.com/eclipse/kuksa.val/wiki/Release-Testing
 4. When all findings are corrected and if needed retested, then tag and upload a tag
 7. If it works create a Github pre-release
 8. Ask project owners to review and approve release, When done transform to real release
 
-# Checking links
+# Push to working Release branch
+Push to the working release branch, e.g. push curent main to
 
-The commands below can be used to verify that links in markdown files works as expected
+0.6.x for any release in the 0.6.x series
+You will need to force push (due to the next step, that also happened before you)
 
-`npm install -g markdown-link-check`
-
-`find . -name \*.md -print0 | xargs -0 -n1 markdown-link-check`
-
-`markdown-link-check`may give some false positives, they can be suppressed by accepting certain error codes (in addition to 200). A possible example is below:
-
-`markdown-link-check -q -a 200,404 *.md`
-
-To check all but ignore some error codes do from root repo folder:
-
-`find . -name \*.md  -print0  | xargs -0 -n1 markdown-link-check -q -a 403,200,404`
-
-*As of today [CI](https://github.com/eclipse-kuksa/kuksa-actions/tree/main/check-markdown) ignores 200 and 404, and due to limitations in [markdown-link-check](https://github.com/tcort/markdown-link-check) it also ignores some links where false positive 403 errors are otherwisegiven. It is anyway trecommended to run manually before release including 403 and analyze what needs to be changed.*
 
 # Update Rust versions
 
-Find every `Cargo.toml`, replace version. Do not (by default) update edition, it concerns Rust edition, not package release date.
+Inside the working release branch, find every `Cargo.toml`, replace version. Do not (by default) update edition, it concerns Rust edition, not package release date.
 
 Can be done by running `scripts/prepare_release.sh <version>`
+
+To double check you did not miss anything, in all Cargo.toml files search for `version = "old.version`
 
 Do a cargo update, make sure that version is as expected
 
@@ -87,8 +77,20 @@ cargo run --bin databroker-cli
   ⢹⣿⡆⠀⠀⠀⣿⣶⠈⢻⣿⡆⠀⠀⠀⢰⣿⡏⠀⠀⠿⠀⠙⠷⠄⠀⠙⠷⠶⠟⠁⠀⠸⠇⠈⠻⠦⠀⠐⠷⠶⠶⠟⠀⠠⠿⠁⠀⠹⠧
   ⠀⢿⣿⣄⠀⠀⣿⣿⠀⠀⠿⣿⠀⠀⣠⣿⡿
   ⠀⠀⠻⣿⣷⡄⣿⣿⠀⠀⠀⢀⣠⣾⣿⠟    databroker-cli                
-  ⠀⠀⠀⠈⠛⠇⢿⣿⣿⣿⣿⡿⠿⠛⠁     v0.4.0                        
+  ⠀⠀⠀⠈⠛⠇⢿⣿⣿⣿⣿⡿⠿⠛⠁     v0.6.1                        
 ```
+
+```console
+cargo run --bin databroker
+
+cargo run --bin databroker
+
+[...]
+2026-04-01T09:49:57.718557Z  INFO databroker: Init logging from RUST_LOG (environment variable not found)
+2026-04-01T09:49:57.718671Z  INFO databroker: Starting Kuksa Databroker 0.6.1                      
+```
+
+
 
 
 ## Proposed Versioning Scheme
@@ -126,6 +128,7 @@ Then trigger build
 * Copy instructions based on previous release (part above `## What's Changed`), i.e. information on how to fetch from docker
 * Also say something about the included  files
 * Select "Set as a pre-release "
+* Also push the tag/working release branch to a new branch that stays fixed for this specific release as release/x.y.z (AGL likes this)
 
 # Docker containers (Not if using Automated Flow)
 
